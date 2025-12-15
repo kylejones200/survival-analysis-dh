@@ -1,7 +1,7 @@
 # Survival Analysis for Digital Humanities
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
 
 **Survival Analysis Toolkit for Cultural Phenomena Lifecycles**
 
@@ -10,7 +10,7 @@ This repository contains the code, data, and documentation for applying survival
 ## 📖 Associated Publication
 
 **"When Do Genres Die? Survival Analysis as a Tool for Digital Humanities"**  
-*Submitted to Digital Humanities Quarterly (DHQ)*
+
 
 ## 🎯 What This Does
 
@@ -27,36 +27,41 @@ Unlike simple trend analysis, survival analysis:
 
 ## 🚀 Quick Start
 
-### Installation
+### Installation (from source)
 
 ```bash
 # Clone repository
-git clone https://github.com/[your-username]/survival-analysis-dh.git
+git clone https://github.com/kylejones200/survival-analysis-dh.git
 cd survival-analysis-dh
 
-# Install dependencies
-pip install -r requirements.txt
+# Install the package in editable mode (with dev tools)
+pip install -e .[dev]
 
-# Run example analysis
-python src/survival_analysis_toolkit.py
+# Run the example script
+python example_usage.py
 ```
 
-### Basic Usage
+Once the package is published to PyPI, you will be able to install it with:
+
+```bash
+pip install survival-analysis-dh
+```
+
+### Basic usage
 
 ```python
-from src.survival_analysis_toolkit import GenreLifecycleAnalyzer
+from survival_analysis_dh import SurvivalAnalyzer
 
-# Initialize analyzer
-analyzer = GenreLifecycleAnalyzer()
+# Initialize analyzer (will use a sample dataset if the default parquet file is missing)
+analyzer = SurvivalAnalyzer()
+movies = analyzer.load_data()  # or analyzer.load_data("data/your_movies.parquet")
 
-# Load your data (CSV with columns: year, genre, count)
-analyzer.load_data('data/your_cultural_data.csv')
+# Analyze a single genre
+western = analyzer.analyze_genre("Western")
 
-# Run survival analysis
-results = analyzer.analyze_genre_lifecycle('Western')
-
-# Generate publication-quality plots
-analyzer.plot_survival_curves(['Western', 'Horror', 'Comedy'])
+# Compare multiple genres with survival curves
+genres = ["Western", "Horror", "Comedy", "Drama"]
+fig = analyzer.plot_survival_curves(genres)
 ```
 
 ## 📊 Example Results
@@ -79,27 +84,31 @@ Our pilot study analyzed 320,167 films (1900-2024) and discovered three distinct
 - Gradual evolution rather than dramatic shifts
 - Current status: Dominant genres (40%+ of films)
 
-## 📁 Repository Structure
+## 📁 Repository structure
 
 ```
 survival-analysis-dh/
-├── README.md                    # This file
-├── LICENSE                      # MIT License
-├── requirements.txt             # Python dependencies
+├── README.md                         # This file
+├── LICENSE                           # MIT License
+├── requirements.txt                  # Python dependencies
+├── pyproject.toml                    # Build configuration (setuptools)
+├── setup.py                          # Legacy setup script (still supported)
 ├── src/
-│   └── survival_analysis_toolkit.py  # Main analysis code
+│   ├── survival_analysis_dh/         # Main package
+│   │   ├── __init__.py
+│   │   └── toolkit.py
+│   └── survival_analysis_toolkit.py  # Compatibility shim for older imports
+├── example_usage.py                  # End-to-end demo script
 ├── notebooks/
-│   └── tutorial.ipynb          # Step-by-step tutorial
-├── figures/
-│   ├── fig1_western_lifecycle.png    # Western decline pattern
-│   ├── fig2_horror_survival.png      # Horror revival pattern
-│   ├── fig3_comedy_vs_drama.png      # Comparative analysis
-│   └── fig4_all_genres_comparison.png # Overview comparison
+│   └── tutorial.ipynb                # Step-by-step tutorial
+├── figures/                          # Example output figures
 ├── docs/
 │   ├── survival_analysis_references.bib  # Bibliography
-│   └── methodology.md          # Detailed methods
+│   └── methodology.md                # Brief methods overview
+├── tests/
+│   └── test_basic.py                 # Minimal test suite
 └── data/
-    └── README.md              # Data access instructions
+    └── README.md                     # Data access instructions
 ```
 
 ## 🔬 Methodology
@@ -132,7 +141,7 @@ This toolkit can analyze any cultural phenomenon with time-series data:
 
 ## 🛠 Requirements
 
-- Python 3.8+
+- Python 3.11+
 - pandas >= 1.3.0
 - numpy >= 1.21.0
 - matplotlib >= 3.4.0
@@ -140,28 +149,31 @@ This toolkit can analyze any cultural phenomenon with time-series data:
 - lifelines >= 0.27.0 (survival analysis library)
 - scipy >= 1.7.0
 
+## 🧪 Testing and release
+
+- **Run tests** (from the repository root):
+
+  ```bash
+  pip install -e .[dev]
+  pytest
+  ```
+
+- **Build distribution artifacts**:
+
+  ```bash
+  python -m build
+  ```
+
+- **Upload to PyPI** (after configuring credentials):
+
+  ```bash
+  twine upload dist/*
+  ```
+
 ## 📚 Citation
 
-If you use this toolkit in your research, please cite:
-
-```bibtex
-@article{jones2024survival,
-  title={When Do Genres Die? Survival Analysis as a Tool for Digital Humanities},
-  author={Jones, Kyle},
-  journal={Digital Humanities Quarterly},
-  year={2024},
-  note={Submitted}
-}
-
-@software{jones2024toolkit,
-  title={Survival Analysis for Digital Humanities: Toolkit},
-  author={Jones, Kyle},
-  year={2024},
-  url={https://github.com/[your-username]/survival-analysis-dh},
-  doi={10.5281/zenodo.XXXXXXX}
-}
-```
-
+If you use this toolkit in your research, please cite the associated article and
+software record (details to be added once final DOIs are available).
 ## 🤝 Contributing
 
 Contributions welcome! Please:
@@ -183,12 +195,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Digital Humanities community**: For methodological inspiration
 - **American University**: For institutional support
 
-## 📞 Contact
 
-**Kyle Jones**  
-American University  
-Email: [your-email]  
-ORCID: [your-orcid]
 
 ---
 
